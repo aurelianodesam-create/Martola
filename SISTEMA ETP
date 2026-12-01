@@ -1,0 +1,34 @@
+import os
+
+print('BEM-VINDO AO SISTEMA ETP')
+print('========================')
+
+rg_autorizado = '110.567'
+
+rg = input('Digite seu RG: ')
+
+if rg == rg_autorizado:
+
+    print('Olá SD dos cabelos cacheados e ruivos!')
+    print('ACESSO AUTORIZADO!')
+
+    resposta = input('Deseja acessar o conteúdo do ETP? (S/N): ')
+
+    if resposta.upper() == 'S':
+
+        pasta = r"\\SERVIDOR\Servidor\ETP 2026 (JULHO EM DIANTE)"
+
+        if os.path.isdir(pasta):
+            print('Abrindo conteúdo do ETP...')
+            os.startfile(pasta)
+
+        else:
+            print('Pasta não encontrada ou sem acesso à rede.')
+
+    else:
+        print('Acesso ao conteúdo cancelado pelo usuário.')
+
+else:
+    print('ACESSO NEGADO!')
+
+input('Pressione ENTER para encerrar...')
