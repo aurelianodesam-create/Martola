@@ -1,34 +1,34 @@
+import os
 
-name: Compilar Sistema Martola
+print('BEM-VINDO AO SISTEMA ETP')
+print('========================')
 
-on:
-  workflow_dispatch:
-  push:
-    paths:
-      - 'newfile.py'
-      - '.github/workflows/compilar.yml'
+rg_autorizado = '110.567'
 
-jobs:
-  build:
-    runs-on: windows-latest
+rg = input('Digite seu RG: ')
 
-    steps:
-      - name: Baixar codigo
-        uses: actions/checkout@v4
+if rg == rg_autorizado:
 
-      - name: Configurar Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
+    print('Olá SD dos cabelos cacheados e ruivos!')
+    print('ACESSO AUTORIZADO!')
 
-      - name: Instalar PyInstaller
-        run: pip install pyinstaller
+    resposta = input('Deseja acessar o conteúdo do ETP? (S/N): ')
 
-      - name: Gerar executavel
-        run: pyinstaller --onefile --console --name SISTEMA_MARTOLA newfile.py
+    if resposta.upper() == 'S':
 
-      - name: Salvar executavel
-        uses: actions/upload-artifact@v4
-        with:
-          name: SISTEMA_MARTOLA
-          path: dist/SISTEMA_MARTOLA.exe
+        pasta = r"\\SERVIDOR\Servidor\ETP 2026 (JULHO EM DIANTE)"
+
+        if os.path.isdir(pasta):
+            print('Abrindo conteúdo do ETP...')
+            os.startfile(pasta)
+
+        else:
+            print('Pasta não encontrada ou sem acesso à rede.')
+
+    else:
+        print('Acesso ao conteúdo cancelado pelo usuário.')
+
+else:
+    print('ACESSO NEGADO!')
+
+input('Pressione ENTER para encerrar...')
